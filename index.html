@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UjianGenap_Versi2</title>
+</head>
+<body>
+<script>
+  // Daftar harga barang
+  const hargaBarang = {
+    kaos: 30000,
+    kemeja: 50000,
+    jaket: 75000,
+    hoodie: 100000
+  };
+
+  let dataTransaksi = [];
+  let jumlahTransaksi = Number(prompt("Input jumlah transaksi"));
+
+  for (let i = 0; i < jumlahTransaksi; i++) {
+
+    console.log("=== DATA TRANSAKSI " + (i + 1) + " ===");
+
+    let jenis = prompt("Masukkan jenis baju").toLowerCase();
+    let jumlahBeli = Number(prompt("Masukkan jumlah beli"));
+    let sesi = prompt("Sesi beli (pagi / malam)").toLowerCase();
+
+    let hargaSatuan = hargaBarang[jenis];
+    let totalHarga = hargaSatuan * jumlahBeli;
+    let diskon = 0;
+
+    // ===== HITUNG DISKON =====
+    if (sesi === "pagi") {
+      if (jumlahBeli > 10) {
+        let sisa = jumlahBeli;
+
+        let tahap1 = Math.min(sisa, 10);
+        diskon += tahap1 * hargaSatuan * 0.05;
+        sisa -= tahap1;
+
+        if (sisa > 0) {
+          let tahap2 = Math.min(sisa, 10);
+          diskon += tahap2 * hargaSatuan * 0.18;
+          sisa -= tahap2;
+        }
+
+        if (sisa > 0) {
+          diskon += sisa * hargaSatuan * 0.25;
+        }
+      }
+    } else if (sesi === "malam") {
+      let sisa = jumlahBeli;
+
+      let tahap1 = Math.min(sisa, 10);
+      diskon += tahap1 * hargaSatuan * (jumlahBeli <= 10 ? 0.05 : 0.15);
+      sisa -= tahap1;
+
+      if (sisa > 0) {
+        let tahap2 = Math.min(sisa, 10);
+        diskon += tahap2 * hargaSatuan * (jumlahBeli <= 20 ? 0.18 : 0.25);
+        sisa -= tahap2;
+      }
+
+      if (sisa > 0) {
+        diskon += sisa * hargaSatuan * 0.35;
+      }
+    }
+
+    let totalBayar = totalHarga - diskon;
+
+    dataTransaksi.push({
+      jenisBaju: jenis,
+      qty: jumlahBeli,
+      sesiBeli: sesi,
+      bayar: totalBayar,
+      potongan: diskon
+    });
+
+    console.log("Jenis Baju      : " + jenis);
+    console.log("Harga Satuan    : Rp " + hargaSatuan);
+    console.log("Jumlah Beli     : " + jumlahBeli);
+    console.log("Sesi            : " + sesi);
+    console.log("Total Harga     : Rp " + totalHarga);
+    console.log("Diskon          : Rp " + diskon);
+    console.log("Total Bayar     : Rp " + totalBayar);
+    console.log("");
+  }
+
+  let totalPendapatan = 0;
+  let totalDiskon = 0;
+
+  for (let item of dataTransaksi) {
+    totalPendapatan += item.bayar;
+    totalDiskon += item.potongan;
+  }
+
+  console.log("=== LAPORAN AKHIR ===");
+  console.log("Jumlah Transaksi : " + dataTransaksi.length);
+  console.log("Total Diskon     : Rp " + totalDiskon);
+  console.log("Pendapatan       : Rp " + totalPendapatan);
+  console.log("Rata-rata        : Rp " + (totalPendapatan / dataTransaksi.length));
+</script>
+</body>
+</html>
+
